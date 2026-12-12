@@ -1,0 +1,444 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Headphone catalog product with real-time inventory and aggregate rating metrics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sku": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$",
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "enum": ["open-back", "wireless-anc", "studio-monitor", "in-ear"]
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "priceCents": {
+          "type": "integer"
+        },
+        "stockCount": {
+          "type": "integer"
+        },
+        "lowStockThreshold": {
+          "type": "integer"
+        },
+        "ratingSum": {
+          "type": "number"
+        },
+        "ratingCount": {
+          "type": "integer"
+        },
+        "driverType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "impedanceOhms": {
+          "type": "integer"
+        },
+        "frequencyRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "weightGrams": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "finishes": {
+          "type": "array"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sku",
+        "category",
+        "tagline",
+        "description",
+        "priceCents",
+        "stockCount",
+        "lowStockThreshold",
+        "ratingSum",
+        "ratingCount",
+        "driverType",
+        "impedanceOhms",
+        "frequencyRange",
+        "weightGrams",
+        "imageUrl",
+        "finishes",
+        "isPublished",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review for a headphone model.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "verifiedPurchase": {
+          "type": "boolean"
+        },
+        "finishPurchased": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "helpfulCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "hidden"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "authorId",
+        "authorName",
+        "rating",
+        "title",
+        "body",
+        "verifiedPurchase",
+        "finishPurchased",
+        "helpfulCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order summary containing shipping and tokenized payment receipt details.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^KW-[0-9]{6}$",
+          "maxLength": 16
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card_tokenized", "express_pay"]
+        },
+        "paymentLast4": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4
+        },
+        "paymentBrand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "subtotalCents": {
+          "type": "integer"
+        },
+        "shippingCents": {
+          "type": "integer"
+        },
+        "taxCents": {
+          "type": "integer"
+        },
+        "totalCents": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "preparing", "shipped", "delivered", "cancelled"]
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "itemSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "paymentMethod",
+        "paymentLast4",
+        "paymentBrand",
+        "subtotalCents",
+        "shippingCents",
+        "taxCents",
+        "totalCents",
+        "status",
+        "itemCount",
+        "itemSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a customer order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 64
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sku": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$",
+          "maxLength": 32
+        },
+        "finish": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unitPriceCents": {
+          "type": "integer"
+        },
+        "lineTotalCents": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "orderId",
+        "productId",
+        "productName",
+        "sku",
+        "finish",
+        "quantity",
+        "unitPriceCents",
+        "lineTotalCents"
+      ]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII shipping profile for an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "defaultAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "defaultCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "defaultPostalCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "defaultCountry": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "defaultAddress",
+        "defaultCity",
+        "defaultPostalCode",
+        "defaultCountry",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicit admin membership record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable headphone catalog with real-time stock and rating aggregates."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews linked to a productId with verified authorId ownership."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated strictly to order owner and store admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order line items gated by parent order ownership."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private customer shipping PII isolated from public reads."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Store admin roles."
+    }
+  }
+}

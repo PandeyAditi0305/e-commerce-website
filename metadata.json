@@ -1,0 +1,6 @@
+{
+  "name": "Klangwerk Acoustics",
+  "description": "Precision studio and wireless headphones with live inventory tracking, verified listener reviews, and secure checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
